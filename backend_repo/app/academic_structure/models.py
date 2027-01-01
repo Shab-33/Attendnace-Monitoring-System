@@ -27,3 +27,10 @@ class Session(db.Model):
 
     module: Mapped["Module"] = relationship(back_populates="sessions")
     tutor: Mapped["User"] = relationship()
+
+
+class SessionEnrolment(db.Model):
+    __tablename__ = "session_enrolments"
+
+    session_id: Mapped[int] = mapped_column(ForeignKey("sessions.id"), primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
